@@ -127,20 +127,6 @@ else:
             'NAME': BASE_DIR / 'db.sqlite3',
         }
     }
-#Heroku Deployment 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': 'demoheroku',
-#         'USER': 'demoheroku',
-#         'PASSWORD': '221107041',
-#         'HOST': 'demoheroku.cclo2k0se4wr.us-east-1.rds.amazonaws.com',
-#         'PORT': '5432',
-#     }
-# }
-
-# Password validation
-# https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
