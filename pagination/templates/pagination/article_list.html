@@ -1,0 +1,66 @@
+<!-- pagination/templates/pagination/article_list.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Articles</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .article { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 8px; }
+        .meta { color: gray; font-size: 13px; }
+        .pagination { display: flex; gap: 8px; margin-top: 20px; align-items: center; }
+        .pagination a { padding: 8px 14px; background: #007bff; color: white;
+                        text-decoration: none; border-radius: 4px; }
+        .pagination a:hover { background: #0056b3; }
+        .pagination span { padding: 8px 14px; background: #e9ecef;
+                           border-radius: 4px; font-weight: bold; }
+        .info { color: gray; font-size: 14px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h2>All Articles</h2>
+    <p class="info">
+        Showing page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        ({{ page_obj.paginator.count }} total articles)
+    </p>
+
+    <!-- Articles -->
+    {% for article in page_obj %}
+    <div class="article">
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.content }}</p>
+        <div class="meta">
+            ✍ {{ article.author }} &nbsp;|&nbsp;
+            📂 {{ article.category }} &nbsp;|&nbsp;
+            🕒 {{ article.created_at|date:"d M Y" }}
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- Pagination Controls -->
+    <div class="pagination">
+
+        <!-- First Page -->
+        {% if page_obj.has_previous %}
+            <a href="?page=1">« First</a>
+            <a href="?page={{ page_obj.previous_page_number }}">‹ Prev</a>
+        {% endif %}
+
+        <!-- Page Numbers -->
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <span>{{ num }}</span>          <!-- current page -->
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <a href="?page={{ num }}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+
+        <!-- Last Page -->
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next ›</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last »</a>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

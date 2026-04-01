@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Only</title></head>
+<body>
+
+  <h2>Admin Only Page</h2>
+  <p>Welcome {{ user.username }}, you have permission to view this page.</p>
+  <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>

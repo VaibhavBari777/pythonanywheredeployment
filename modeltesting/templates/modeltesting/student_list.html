@@ -1,0 +1,18 @@
+<!-- modeltesting/templates/modeltesting/student_list.html -->
+<h2>All Students</h2>
+
+{% for student in students %}
+  <div>
+    <strong>{{ student.name }}</strong> — Age: {{ student.age }}
+    <br>
+    {% if student.image %}
+      <img src="{{ student.image.url }}" width="100" alt="passport">
+    {% endif %}
+    <small>Added: {{ student.date|date:"d M Y" }}</small>
+  </div>
+  <hr>
+{% empty %}
+  <p>No students yet. <a href="{% url 'add_student' %}">Add one</a></p>
+{% endfor %}
+
+<a href="{% url 'add_student' %}">+ Add Student</a>
